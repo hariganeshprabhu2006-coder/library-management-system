@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stack Based Library Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2d2dff;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px 0;
+      width: 100%;
+      font-size: 16px;
+    }
+    button {
+      background: #2d2dff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #1c1cd8;
+    }
+    .stack-box {
+      border: 2px solid #2d2dff;
+      padding: 15px;
+      min-height: 150px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    .book-item {
+      background: #e8e8ff;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>Library Management System (Using Stack)</header>
+
+  <div class="container">
+    <h2>Add Book (PUSH)</h2>
+    <input type="text" id="bookName" placeholder="Enter Book Name" />
+    <button onclick="pushBook()">Add Book</button>
+
+    <h2>Remove Book (POP)</h2>
+    <button onclick="popBook()">Remove Last Added Book</button>
+
+    <h2>Top Book</h2>
+    <button onclick="peekBook()">View Top Book</button>
+
+    <h2>Books in Stack</h2>
+    <div class="stack-box" id="stackDisplay">Stack is empty</div>
+  </div>
+
+<script>
+  let stack = [];
+
+  function updateDisplay() {
+    const display = document.getElementById("stackDisplay");
+    display.innerHTML = "";
+    if (stack.length === 0) {
+      display.innerHTML = "Stack is empty";
+      return;
+    }
+    for (let i = stack.length - 1; i >= 0; i--) {
+      const div = document.createElement("div");
+      div.className = "book-item";
+      div.textContent = stack[i];
+      display.appendChild(div);
+    }
+  }
+
+  function pushBook() {
+    const name = document.getElementById("bookName").value;
+    if (name.trim() === "") {
+      alert("Please enter a valid book name.");
+      return;
+    }
+    stack.push(name);
+    document.getElementById("bookName").value = "";
+    updateDisplay();
+  }
+
+  function popBook() {
+    if (stack.length === 0) {
+      alert("Stack is empty. No books to remove.");
+      return;
+    }
+    const removed = stack.pop();
+    alert("Removed Book: " + removed);
+    updateDisplay();
+  }
+
+  function peekBook() {
+    if (stack.length === 0) {
+      alert("Stack is empty.");
+      return;
+    }
+    alert("Top Book: " + stack[stack.length - 1]);
+  }
+</script>
+</body>
+</html>
